@@ -15,7 +15,7 @@ One page, live at https://www.aanchalll.com, with a 3D studio hero and a creator
 ## Run commands
 - Start: `python3 -m http.server 8000`, then open http://localhost:8000.
 - Test: no automated suite. Write a Playwright check (`webapp-testing` skill, from the Cartographer plugin) and run it with the server using that skill's `scripts/with_server.py`: `python3 <webapp-testing skill folder>/scripts/with_server.py --server "python3 -m http.server 8000" --port 8000 -- python3 check.py`.
-- Check at 390 px and 1280 px, with the system in dark mode (the page must stay light), and with reduced motion on and off. Targets: zero axe violations, and Lighthouse accessibility, best practices, and SEO at 100.
+- Check at 390 px, 1024 px, and 1280 px, with the system in dark mode (the page must stay light), and with reduced motion on and off. Targets: zero axe violations, and Lighthouse accessibility, best practices, and SEO at 100.
 - Deploy: merge the pull request into `main`; Vercel publishes it. Branches get previews, except when only `.md` files or `docs/` change (`scripts/ignore-build.sh`).
 
 ## How the page fits together
