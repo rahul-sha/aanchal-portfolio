@@ -13,6 +13,7 @@ A single-page portfolio for Aanchal Sharma, brand and content strategist. Plain 
 - `media/`: reel posters (WebP) and 8-second muted preview loops
 - `vercel.json`: cache headers for the static assets and the ignored build step
 - `scripts/ignore-build.sh`: skips preview builds for docs-only pushes
+- `scripts/check_version.py`: fails when a change to the page does not raise the footer version
 - `CLAUDE.md`: instructions Claude Code reads when working in this repository
 - `Aanchal-Sharma-CV.pdf`: the CV served by the Download CV button
 - `.claude/settings.json`: turns on the Cartographer plugin, which brings Rahul's shared rules and skills
@@ -35,6 +36,8 @@ python3 -m http.server 8000
 Then open http://localhost:8000 in a browser.
 
 ## Checks
+
+The footer shows the site version (for example v1.0.0). Any pull request that changes what visitors see raises it: the last number for a fix, the middle for a feature, the first for a redesign. Run `python3 scripts/check_version.py` to check.
 
 Before merging a change, run Lighthouse and an axe scan against a local server (the `webapp-testing` skill describes the Playwright setup). The site should keep accessibility, best practices, and SEO at 100 and zero axe violations, including colour contrast at WCAG AA.
 
