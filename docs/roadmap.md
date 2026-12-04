@@ -1,8 +1,9 @@
 # Roadmap: Aanchal Sharma portfolio
 
-- **Updated:** 2026-11-16
+- **Updated:** 2026-12-04
 
 ## Now
+Name the work, not the state of its pull request: the pull request that finishes an item moves it to Done recently, with the date.
 - Aanchal checks the process steps in the text views: they were written from her CV, and the copy must be hers before recruiters read it.
 
 ## Next
@@ -13,7 +14,8 @@
 - Question for Rahul: should the "Behind the scenes" page mock-up become a public page?
 
 ## Done recently
-- 2026-11-16: Cartographer set up.
+- 2026-12-04: Cartographer brought up to 0.39.0, with the fixed docs-only preview skip.
+- 2026-11-16: Cartographer set up ([#14](https://github.com/rahul-sha/aanchal-portfolio/pull/14)).
 - 2026-11-12: CLAUDE.md gains how the page fits together and a concrete test command ([#13](https://github.com/rahul-sha/aanchal-portfolio/pull/13)).
 - 2026-11-06: CLAUDE.md added, and preview builds skipped for docs-only pushes ([#12](https://github.com/rahul-sha/aanchal-portfolio/pull/12)).
 - 2026-11-02: Studio hero props fixed: boom arm attached, lights aimed, chair turned to the desk ([#11](https://github.com/rahul-sha/aanchal-portfolio/pull/11)).
