@@ -1,6 +1,6 @@
 # Bugs
 
-Last full check-up: none yet
+Last full check-up: 2026-12-06
 
 Known bugs and gaps in this project, newest first. The Cartographer weekly review reads this file, so the helper can answer "any open bugs?" from any project. Add bugs here, not in GitHub issues; a copy in Trilium is for safekeeping only.
 
@@ -12,6 +12,12 @@ Move a bug to "Fixed" when its fix is merged, and add one line on what fixed it.
 
 | Found | Bug | Where | Notes |
 | --- | --- | --- | --- |
+| 2026-12-06 | `three.min.js` (Three.js r128 from 2021, 603 KB, about 149 KB compressed) is the whole library and loads on every visit, over the 200 KB guide for one page | `index.html` line 450, `three.min.js` | Check-up 2026-12-06, performance, Medium, made from commit 9138a1f. Move to a current Three.js release and load only the parts the two stages use (or start it after first paint); check the hero still renders |
+| 2026-12-06 | No security headers: no Content-Security-Policy, `X-Content-Type-Options`, `Referrer-Policy`, or `frame-ancestors`, so another site can show the page inside a frame | `vercel.json` | Check-up 2026-12-06, security, Low, made from commit 9138a1f. Add a headers block for every path; the policy must still allow Google Fonts and the YouTube and Instagram links |
+| 2026-12-06 | The version check (`scripts/check_version.py`) and the Lighthouse and axe checks only run by hand, so a forgotten version raise or a contrast slip is not caught automatically | `scripts/`, no `.github/workflows/` | Check-up 2026-12-06, workflow, Low, made from commit 9138a1f. Add a small GitHub Actions check that runs `check_version.py` on each pull request |
+| 2026-12-06 | 15 old branches are already merged and can be deleted (for example `audit-fixes`, `cache-bust`, `studio-set`, and the `claude/project-thread-*` ones) | GitHub branches | Check-up 2026-12-06, workflow, Low, made from commit 9138a1f. Delete them on Rahul's OK; none has an open pull request |
+| 2026-12-06 | The project rules record Cartographer 0.39.0; the plugin is now 0.41.1 (five helper names, shorter prompts) | `.claude/rules/project-rules.md` | Check-up 2026-12-06, workflow, Low, made from commit 9138a1f. Say "Builder, update Cartographer here." in this project |
+| 2026-12-06 | The README file list leaves out `og.png` and `docs/screenshots/`, and this bug list's header still names the old helper "343 Guilty Spark" | `README.md`, `docs/bugs.md` | Check-up 2026-12-06, documents, Low, made from commit 9138a1f. Add the two entries; say "the Checker" in the header |
 | 2026-12-04 | Drafting notes are visible to visitors in the project dialogs (for example "Written from the CV..."), and one says the films play in place when they link out to YouTube | `index.html`, `<p class="note">` lines in the dialogs | Remove once Aanchal confirms the steps. Found by the shared-rules check |
 | 2026-12-04 | Some process steps state specifics that may not be in her CV ("tested against three alternatives", "first six hours", "no crew", "weekly"), and the 2M Short dialog shows "2M+" and "2,000+" | `index.html`, dialogs `#proj-short`, `#proj-ugc`, `#proj-sg` | Aanchal to confirm or cut each; check the plus signs against the CV |
 | 2026-12-04 | Preview videos, studio markers, and creator wall phones work only with a click, not the keyboard | `index.html`, `app.js`, `scene.js` | Needs a plan: a real play button for videos, and a list alternative for the 3D stages |
